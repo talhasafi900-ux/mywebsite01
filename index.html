@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malak Mobile | Premier Smartphone Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="brand">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            Malak<span>Mobile</span>
+        </a>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search smartphones..." id="searchInput">
+            <div class="search-suggestions" id="searchSuggestions">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#" onclick="goHome()" class="active">Home</a></li>
+            <li><a href="#" onclick="openShop()">Shop</a></li>
+            <li><a href="#" onclick="goHome()">Categories</a></li>
+            <li><a href="#" onclick="openAbout()">About</a></li>
+            <li><a href="#" onclick="openContact()">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="#" class="action-icon" onclick="openAccountView('wishlist', event)">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="#" class="action-icon" onclick="openCart(event)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </a>
+            <a href="#" class="action-icon" onclick="openAuthModal(event)"><i class="fa-regular fa-user"></i></a>
+            <button class="hamburger" id="mobileMenuBtn" type="button" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-title">Menu</div>
+            <button class="mobile-menu-close" id="mobileMenuCloseBtn" type="button" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content" id="mobileMenuContent"></div>
+    </aside>
+
+    <main id="app">
+        <div id="homeView">
+            <section class="hero">
+            <div class="hero-slider">
+                <div class="slide active" style="background-image: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.3)), url('https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1920&q=80')"></div>
+                <div class="slide" style="background-image: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.3)), url('https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1920&q=80')"></div>
+                <div class="slide" style="background-image: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.3)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1920&q=80')"></div>
+            </div>
+            <div class="hero-content">
+                <div class="badge-sale">Limited Time Offer</div>
+                <h1>Next Gen <span>Power</span><br>In Your Hands</h1>
+                <p>Discover the latest premium smartphones at Malak Mobile. Experience cutting-edge technology with our exclusive collection of flagship devices.</p>
+                
+                <div class="countdown" id="countdown">
+                    <div class="cd-item"><span id="cd-days">00</span><p>Days</p></div>
+                    <div class="cd-item"><span id="cd-hours">00</span><p>Hours</p></div>
+                    <div class="cd-item"><span id="cd-mins">00</span><p>Mins</p></div>
+                    <div class="cd-item"><span id="cd-secs">00</span><p>Secs</p></div>
+                </div>
+
+                <a href="#shop" class="btn">Shop Now</a>
+            </div>
+        </section>
+
+        <section id="categories" class="categories-section">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-mobile-screen-button category-icon"></i>
+                    <span class="category-name">Smartphones</span>
+                </a>
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-headphones category-icon"></i>
+                    <span class="category-name">Audio & Sound</span>
+                </a>
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-stopwatch category-icon"></i>
+                    <span class="category-name">Wearables</span>
+                </a>
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-tablet-screen-button category-icon"></i>
+                    <span class="category-name">Tablets</span>
+                </a>
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-plug category-icon"></i>
+                    <span class="category-name">Accessories</span>
+                </a>
+                <a href="#shop" class="category-card">
+                    <i class="fa-solid fa-gamepad category-icon"></i>
+                    <span class="category-name">Gaming</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="shop" class="products-section">
+            <h2 class="section-title">Store Catalog</h2>
+            <div class="shop-container">
+                <aside class="shop-sidebar">
+                    <div class="filter-group">
+                        <h3 class="filter-title">Category</h3>
+                        <label class="filter-option"><input type="checkbox" value="Smartphones" class="filter-cat"> Smartphones</label>
+                        <label class="filter-option"><input type="checkbox" value="Audio" class="filter-cat"> Audio & Sound</label>
+                        <label class="filter-option"><input type="checkbox" value="Wearables" class="filter-cat"> Wearables</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3 class="filter-title">Brand</h3>
+                        <label class="filter-option"><input type="checkbox" value="Apple" class="filter-brand"> Apple</label>
+                        <label class="filter-option"><input type="checkbox" value="Samsung" class="filter-brand"> Samsung</label>
+                        <label class="filter-option"><input type="checkbox" value="Google" class="filter-brand"> Google</label>
+                        <label class="filter-option"><input type="checkbox" value="OnePlus" class="filter-brand"> OnePlus</label>
+                    </div>
+                    <div class="filter-group" style="border-bottom: none; margin-bottom: 0px;">
+                        <h3 class="filter-title">Availability</h3>
+                        <label class="filter-option">
+                            <input type="checkbox" id="inStockToggle"> In Stock Only
+                        </label>
+                    </div>
+                </aside>
+
+                <div class="shop-main">
+                    <div class="shop-header">
+                        <div class="results-count">Showing <span id="productCount" style="color: var(--primary); font-weight: 700;">0</span> products</div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="newest">Sort by: Newest Arrivals</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="popular">Popularity</option>
+                        </select>
+                    </div>
+                    <div class="grid" id="productGrid">
+                        <!-- Products dynamically injected -->
+                    </div>
+                    <div class="load-more-container" id="loadMoreSection">
+                        <button class="btn" id="loadMoreBtn">Load More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div><!-- End #homeView -->
+
+        <!-- Checkout View -->
+        <div id="checkoutView" style="display: none; padding: 5rem 5%;">
+            <a href="#" class="btn" style="background: none; border: 1px solid var(--border); margin-bottom: 2rem; padding: 0.5rem 1rem; font-size: 1rem;" onclick="goHome()">
+                <i class="fa-solid fa-arrow-left"></i> Back to Shop
+            </a>
+            <h2 class="section-title" style="text-align: left;">Secure Checkout</h2>
+            
+            <div class="checkout-layout">
+                <form class="checkout-form-area" id="checkoutForm" onsubmit="handleCheckout(event)">
+                    
+                    <h3 class="step-title"><i class="fa-regular fa-address-card"></i> Shipping Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Ali Khan">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required placeholder="ali@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" required placeholder="0300 1234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Street Address</label>
+                        <input type="text" required placeholder="House 123, Street 4">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" required placeholder="Lahore">
+                        </div>
+                        <div class="form-group">
+                            <label>Province</label>
+                            <select required>
+                                <option value="">Select Province</option>
+                                <option value="punjab">Punjab</option>
+                                <option value="sindh">Sindh</option>
+                                <option value="kpk">Khyber Pakhtunkhwa</option>
+                                <option value="balochistan">Balochistan</option>
+                                <option value="gb">Gilgit-Baltistan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" required placeholder="54000">
+                        </div>
+                    </div>
+
+                    <h3 class="step-title" style="margin-top: 3rem;"><i class="fa-regular fa-credit-card"></i> Payment Method</h3>
+                    <div class="payment-method">
+                        <label class="pm-option">
+                            <input type="radio" name="payment" value="cod" checked onchange="togglePaymentDetails()">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            Cash on Delivery
+                        </label>
+                        <label class="pm-option">
+                            <input type="radio" name="payment" value="card" onchange="togglePaymentDetails()">
+                            <i class="fa-regular fa-credit-card"></i>
+                            Credit/Debit Card
+                        </label>
+                        <label class="pm-option">
+                            <input type="radio" name="payment" value="mobile" onchange="togglePaymentDetails()">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            EasyPaisa / JazzCash
+                        </label>
+                    </div>
+
+                    <!-- Dummy Payment Details -->
+                    <div id="cardDetails" style="display: none; padding: 1.5rem; background: var(--bg-color); border-radius: 8px; margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <label>Card Number (Dummy)</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVC</label>
+                                <input type="text" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="mobileWalletDetails" style="display: none; padding: 1.5rem; background: var(--bg-color); border-radius: 8px; margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <label>Select Wallet</label>
+                            <select>
+                                <option value="easypaisa">EasyPaisa</option>
+                                <option value="jazzcash">JazzCash</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Account Number</label>
+                            <input type="text" placeholder="03XX XXXXXXX">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 2rem;">Confirm & Place Order</button>
+                    <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem;">
+                        <i class="fa-solid fa-lock"></i> Secure 256-bit SSL Encryption
+                    </div>
+                </form>
+
+                <div class="checkout-sidebar">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Order Summary</h3>
+                    
+                    <div class="checkout-items" id="checkoutItemsList">
+                        <!-- Items injected here perfectly formatted via js -->
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="coSubtotal">Rs 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="coShipping">Rs 0</span>
+                    </div>
+                    <div class="summary-row discount" id="coDiscountRow">
+                        <span>Discount</span>
+                        <span id="coDiscount">- Rs 0</span>
+                    </div>
+                    <div class="summary-total" style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem;">
+                        <span>Total</span>
+                        <span id="coTotal">Rs 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success View -->
+        <div id="successView" style="display: none; padding: 10rem 5%; text-align: center;">
+            <div class="success-box">
+                <i class="fa-solid fa-circle-check success-icon"></i>
+                <h2 style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;">Order Confirmed!</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">Thank you for your purchase. Your order <strong style="color: var(--primary);" id="orderNumberSpan">#MALAK-12345</strong> is currently processing.</p>
+                <button class="btn" onclick="goHome(true)">Continue Shopping</button>
+            </div>
+        </div>
+        
+        <!-- Account View -->
+        <div id="accountView" style="display: none; padding: 5rem 5%;">
+            <a href="#" class="btn" style="background: none; border: 1px solid var(--border); margin-bottom: 2rem; padding: 0.5rem 1rem; font-size: 1rem;" onclick="goHome()">
+                <i class="fa-solid fa-arrow-left"></i> Back to Shop
+            </a>
+            <h2 class="section-title" style="text-align: left;">My Account</h2>
+            
+            <div class="account-layout">
+                <!-- Sidebar -->
+                <nav class="account-sidebar">
+                    <a class="account-menu-item active" onclick="switchAccountTab('profile', event)"><i class="fa-regular fa-user"></i> Profile Details</a>
+                    <a class="account-menu-item" onclick="switchAccountTab('orders', event)"><i class="fa-solid fa-box-open"></i> My Orders</a>
+                    <a class="account-menu-item" onclick="switchAccountTab('addresses', event)"><i class="fa-regular fa-address-book"></i> Saved Addresses</a>
+                    <a class="account-menu-item" id="wishlistTabBtn" onclick="switchAccountTab('wishlist', event)"><i class="fa-regular fa-heart"></i> Wishlist</a>
+                    <a class="account-menu-item" onclick="logout()" style="color: #ff5252; margin-top: 1rem;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                </nav>
+
+                <!-- Main Content Areas -->
+                <div class="account-main">
+                    <!-- Profile Tab -->
+                    <div id="profile-tab" class="account-section active">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Personal Information</h3>
+                        <form onsubmit="event.preventDefault(); alert('Profile updated!');">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" value="Ali" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" value="Khan" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" value="ali@example.com" disabled style="background: rgba(255,255,255,0.05); cursor: not-allowed;">
+                            </div>
+                            <button type="submit" class="btn" style="margin-bottom: 2rem;">Save Changes</button>
+                        </form>
+                        
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Change Password</h3>
+                        <form onsubmit="event.preventDefault(); alert('Password successfully changed!');">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn" style="background: var(--surface); border: 1px solid var(--border);">Update Password</button>
+                        </form>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="orders-tab" class="account-section">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Order History</h3>
+                        <div id="ordersList">
+                            <!-- Populated dummy via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Addresses Tab -->
+                    <div id="addresses-tab" class="account-section">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">Saved Addresses</h3>
+                        <button class="btn" style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 0.5rem 1rem;" onclick="alert('Add address form opening...')">+ Add New Address</button>
+                        <div id="addressList">
+                            <!-- Populated dummy via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Tab -->
+                    <div id="wishlist-tab" class="account-section">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">My Wishlist</h3>
+                        <div class="grid" id="wishlistGrid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <!-- Populated via JS -->
+                        </div>
+                        <div id="emptyWishlistMsg" style="text-align: center; color: var(--text-muted); display: none; padding: 2rem 0;">
+                            Your wishlist is empty. Start exploring our shop!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal" onclick="closeAuthModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <i class="fa-solid fa-xmark close-modal" onclick="closeAuthModal()"></i>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Login</button>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary); font-size: 0.9rem;">Forgot Password?</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form" onsubmit="handleAuth(event, 'register')">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Ali Khan">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Create Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="brand" style="margin-bottom: 1rem;" onclick="goHome()">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    Malak<span>Mobile</span>
+                </a>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Premium smartphones and accessories for the modern world. Redefining your digital experience with top-tier products and uncompromised quality.</p>
+                <div class="social-links" style="margin-top: 0;">
+                    <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="openShop()">Shop Now</a></li>
+                    <li><a href="#" onclick="openAbout()">About Us</a></li>
+                    <li><a href="#" onclick="openContact()">Contact Us</a></li>
+                    <li><a href="#" onclick="openAccountView('profile')">My Account</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ & Help</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">Subscribe to our newsletter for exclusive offers and tech news.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to newsletter!');">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">→</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Malak Mobile. All rights reserved.</p>
+            <div style="display: flex; gap: 1rem; color: var(--text-muted); font-size: 1.2rem;">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-paypal"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay & Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <!-- Items injected by JS -->
+            <div style="text-align: center; color: var(--text-muted); margin-top: 2rem;">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="promo-code">
+                <input type="text" placeholder="Promo code (Try MALAK10)" id="promoInput">
+                <button onclick="applyPromo()">Apply</button>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">Rs 0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span id="cartShipping">Rs 0</span>
+            </div>
+            <div class="summary-row discount" id="discountRow">
+                <span>Discount</span>
+                <span id="cartDiscount">- Rs 0</span>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <span id="cartTotal">Rs 0</span>
+            </div>
+            <button class="btn checkout-btn" onclick="startCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
